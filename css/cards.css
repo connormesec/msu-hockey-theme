@@ -1,0 +1,117 @@
+/* ==============================================
+   Card Component (shared)
+   ============================================== */
+.ch-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ch-card-header {
+  background: var(--primary);
+  border-bottom: 2px solid var(--secondary);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ch-card-header-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.ch-card-header-link {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  opacity: 0.8;
+  transition: opacity 0.15s;
+  text-decoration: none;
+}
+
+.ch-card-header-link:hover {
+  opacity: 1;
+}
+
+.ch-card-body {
+  padding: 16px;
+}
+
+/* ==============================================
+   News Items
+   ============================================== */
+.ch-news-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ch-news-item:first-child {
+  padding-top: 0;
+}
+
+.ch-news-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ch-news-meta {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 5px;
+}
+
+.ch-news-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.ch-news-title a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.ch-news-title a:hover {
+  color: var(--secondary);
+}
+
+.ch-news-excerpt {
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  color: #c8bfa8;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+.ch-news-read-more {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.ch-news-read-more:hover {
+  opacity: 0.75;
+}

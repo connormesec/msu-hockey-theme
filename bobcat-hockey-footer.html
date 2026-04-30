@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Footer Preview — Bobcat Hockey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #00214c; --navy-dark: #00112a; --navy-mid: #002a5e;
+  --gold: #b9975b; --gold-bright: #d4b06e; --gold-dim: rgba(185,151,91,0.1);
+  --white: #ffffff; --text: #c8bfa8; --text-muted: #5a6e8a;
+}
+body { background: #111; font-family: 'Barlow', sans-serif; }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+.ch-ft-main {
+  background: var(--navy-dark);
+  border-top: 1px solid rgba(185,151,91,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Watermark ghost text */
+.ch-ft-ghost {
+  position: absolute;
+  right: -40px;
+  bottom: -30px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(100px, 18vw, 220px);
+  letter-spacing: 0.06em;
+  color: rgba(185,151,91,0.04);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Gold top accent line */
+.ch-ft-main::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 25%, var(--gold-bright) 50%, var(--gold) 75%, transparent 100%);
+}
+
+.ch-ft-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 2rem 0;
+}
+
+/* Main grid: brand | nav columns */
+.ch-ft-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(185,151,91,0.1);
+}
+@media (max-width: 860px) {
+  .ch-ft-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+/* ── Brand block ── */
+.ch-ft-brand { display: flex; flex-direction: column; gap: 1.4rem; }
+
+.ch-ft-logos {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.ch-ft-logo img {
+  height: 56px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+.ch-ft-logo:hover img { opacity: 1; }
+.ch-ft-logo-acha img { height: 40px; opacity: 0.55; }
+.ch-ft-logo-acha:hover img { opacity: 0.8; }
+
+/* Divider between logos */
+.ch-ft-logos .logo-divider {
+  width: 1px; height: 36px;
+  background: rgba(185,151,91,0.2);
+}
+
+.ch-ft-brand-info { display: flex; flex-direction: column; gap: 4px; }
+.ch-ft-team-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.07em;
+  color: var(--white);
+  line-height: 1;
+}
+.ch-ft-league-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+/* Tagline */
+.ch-ft-tagline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 260px;
+  border-left: 2px solid rgba(185,151,91,0.25);
+  padding-left: 12px;
+}
+
+/* Socials */
+.ch-ft-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.ch-ft-social a {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(185,151,91,0.2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.ch-ft-social a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(185,151,91,0.07);
+}
+.ch-ft-social svg { width: 15px; height: 15px; fill: currentColor; }
+
+/* ── Nav columns ── */
+.ch-ft-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+@media (max-width: 540px) {
+  .ch-ft-nav { grid-template-columns: 1fr 1fr; }
+}
+
+.ch-ft-col { display: flex; flex-direction: column; gap: 0; }
+
+.ch-ft-col h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px; letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(185,151,91,0.12);
+}
+
+.ch-ft-col a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 5px 0;
+  border-left: 2px solid transparent;
+  padding-left: 0;
+  transition: color 0.15s, padding-left 0.15s, border-color 0.15s;
+  display: block;
+}
+.ch-ft-col a:hover {
+  color: var(--white);
+  border-left-color: var(--gold);
+  padding-left: 8px;
+}
+
+/* ── Bottom bar ── */
+.ch-ft-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  flex-wrap: wrap;
+}
+
+.ch-ft-copy {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.ch-ft-bottom-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.ch-ft-bottom-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  opacity: 0.5;
+  transition: opacity 0.2s, color 0.2s;
+}
+.ch-ft-bottom-links a:hover { opacity: 1; color: var(--gold); }
+
+.ch-ft-hashtag {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px; letter-spacing: 0.1em;
+  color: var(--gold);
+  opacity: 0.5;
+}
+</style>
+</head>
+<body>
+
+<div class="ch-ft-main">
+  <div aria-hidden="true" class="ch-ft-ghost">BOBCATS</div>
+
+  <div class="ch-ft-wrap">
+    <div class="ch-ft-grid">
+
+      <!-- Brand block -->
+      <div class="ch-ft-brand">
+        <div class="ch-ft-logos">
+          <a href="/" class="ch-ft-logo">
+            <img src="/wp-content/uploads/2026/04/Montana_State_University-e1565405076961.png" alt="Montana State Bobcat Hockey">
+          </a>
+          <div class="logo-divider"></div>
+          <a href="https://www.achahockey.org/" class="ch-ft-logo ch-ft-logo-acha" target="_blank" rel="noopener">
+            <img src="https://www.achahockey.org/wp-content/uploads/sites/2/2021/06/acha_logo_sm_white_border.png" alt="ACHA">
+          </a>
+        </div>
+
+        <div class="ch-ft-brand-info">
+          <span class="ch-ft-team-name">Montana State Bobcats Hockey</span>
+          <span class="ch-ft-league-tag">ACHA &nbsp;·&nbsp; Division II &nbsp;·&nbsp; MWCHL</span>
+        </div>
+
+        <div class="ch-ft-tagline">
+          Representing Montana State University on the ice since 1973. Bozeman, MT.
+        </div>
+
+        <div class="ch-ft-social">
+          <a href="https://www.instagram.com/msubobcathockey/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/msuhockey/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Nav columns -->
+      <nav class="ch-ft-nav" aria-label="Footer Navigation">
+        <div class="ch-ft-col">
+          <h4>Quick Links</h4>
+          <a href="/schedule/">Schedule</a>
+          <a href="/roster/">Roster</a>
+          <a href="/statistics/">Stats</a>
+          <a href="/news/">News</a>
+        </div>
+        <div class="ch-ft-col">
+          <h4>Team</h4>
+          <a href="/recruitment/">Recruitment</a>
+          <a href="/contact-us/">Contact Us</a>
+          <a href="/sponsors/">Sponsors</a>
+          <a href="/watch/">Watch Live</a>
+        </div>
+        <div class="ch-ft-col">
+          <h4>Follow</h4>
+          <a href="https://www.instagram.com/msubobcathockey/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/msuhockey/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.achahockey.org/" target="_blank" rel="noopener">ACHA</a>
+          <a href="https://msubobcats.com/" target="_blank" rel="noopener">MSU Athletics</a>
+        </div>
+      </nav>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="ch-ft-bottom">
+      <span class="ch-ft-copy">&copy; 2026 Montana State Bobcat Hockey &nbsp;&middot;&nbsp; Bozeman, MT</span>
+      <div class="ch-ft-bottom-links">
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/contact-us/">Contact</a>
+      </div>
+      <span class="ch-ft-hashtag">#ROLLCATS</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

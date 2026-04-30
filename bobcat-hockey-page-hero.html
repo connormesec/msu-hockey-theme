@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Hero Template — Bobcat Hockey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #00214c; --navy-dark: #00112a; --navy-mid: #002a5e;
+  --gold: #b9975b; --gold-bright: #d4b06e;
+  --white: #ffffff; --text: #c8bfa8; --text-muted: #5a6e8a;
+}
+body { background: #060d18; font-family: 'Barlow', sans-serif; }
+
+/* ══════════════════════════════════════
+   PAGE HERO  —  .ch-ph-*
+   Drop directly below your nav.
+   Add a photo: style="background-image:url(...)"
+   on .ch-ph-main
+══════════════════════════════════════ */
+
+.ch-ph-main {
+  position: relative;
+  background-color: var(--navy-dark);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  padding-top: 114px;
+  border-bottom: 2px solid rgba(185,151,91,0.15);
+}
+
+/* Photo darkening overlay */
+.ch-ph-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,17,42,0.98) 0%,
+    rgba(0,17,42,0.82) 55%,
+    rgba(0,17,42,0.60) 100%
+  );
+  z-index: 1;
+}
+
+/* Ghost watermark — outline only, right-aligned */
+.ch-ph-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 2.5rem;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.ch-ph-ghost span {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(110px, 20vw, 260px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(185,151,91,0.09);
+}
+
+/* Content */
+.ch-ph-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 4rem;
+}
+
+/* Breadcrumb */
+.ch-ph-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+.ch-ph-breadcrumb a {
+  color: var(--gold);
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.15s;
+}
+.ch-ph-breadcrumb a:hover { opacity: 1; }
+.ch-ph-breadcrumb .sep { color: var(--text-muted); opacity: 0.25; font-size: 13px; }
+.ch-ph-breadcrumb .current { color: rgba(200,191,168,0.4); }
+
+/* Title */
+.ch-ph-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 7.5vw, 92px);
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+.ch-ph-title em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+/* Subtitle */
+.ch-ph-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11.5px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.9rem;
+}
+
+/* demo labels */
+.demo-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(185,151,91,0.25);
+  padding: 1.5rem 2rem 0.3rem;
+}
+</style>
+</head>
+<body>
+
+<div class="demo-label">Schedule</div>
+<div class="ch-ph-main">
+  <div class="ch-ph-ghost"><span>SCHEDULE</span></div>
+  <div class="ch-ph-inner">
+    <nav class="ch-ph-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span><span class="current">Schedule</span>
+    </nav>
+    <h1 class="ch-ph-title">2025–26<br><em>Schedule</em></h1>
+    <p class="ch-ph-sub">ACHA Division II &nbsp;·&nbsp; MWCHL</p>
+  </div>
+</div>
+
+<div class="demo-label">Roster</div>
+<div class="ch-ph-main">
+  <div class="ch-ph-ghost"><span>ROSTER</span></div>
+  <div class="ch-ph-inner">
+    <nav class="ch-ph-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span><a href="/team/">Team</a><span class="sep">›</span><span class="current">Roster</span>
+    </nav>
+    <h1 class="ch-ph-title">Meet the<br><em>Bobcats</em></h1>
+    <p class="ch-ph-sub">2025–26 Players &amp; Staff</p>
+  </div>
+</div>
+
+<div class="demo-label">Recruiting</div>
+<div class="ch-ph-main">
+  <div class="ch-ph-ghost"><span>RECRUIT</span></div>
+  <div class="ch-ph-inner">
+    <nav class="ch-ph-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span><span class="current">Recruiting</span>
+    </nav>
+    <h1 class="ch-ph-title">Join the<br><em>Program</em></h1>
+    <p class="ch-ph-sub">Montana State University &nbsp;·&nbsp; Bozeman, MT</p>
+  </div>
+</div>
+
+<div class="demo-label">News</div>
+<div class="ch-ph-main">
+  <div class="ch-ph-ghost"><span>NEWS</span></div>
+  <div class="ch-ph-inner">
+    <nav class="ch-ph-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span><span class="current">News</span>
+    </nav>
+    <h1 class="ch-ph-title">Latest<br><em>News</em></h1>
+    <p class="ch-ph-sub">Updates, Recaps &amp; Announcements</p>
+  </div>
+</div>
+
+<div class="demo-label">Statistics</div>
+<div class="ch-ph-main">
+  <div class="ch-ph-ghost"><span>STATS</span></div>
+  <div class="ch-ph-inner">
+    <nav class="ch-ph-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span><span class="current">Statistics</span>
+    </nav>
+    <h1 class="ch-ph-title">Team<br><em>Statistics</em></h1>
+    <p class="ch-ph-sub">Skaters &nbsp;·&nbsp; Goaltenders &nbsp;·&nbsp; Team Totals</p>
+  </div>
+</div>
+
+<div class="demo-label">Contact</div>
+<div class="ch-ph-main">
+  <div class="ch-ph-ghost"><span>CONTACT</span></div>
+  <div class="ch-ph-inner">
+    <nav class="ch-ph-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span><span class="current">Contact</span>
+    </nav>
+    <h1 class="ch-ph-title">Get in<br><em>Touch</em></h1>
+    <p class="ch-ph-sub">Questions, Media &amp; Sponsorship Inquiries</p>
+  </div>
+</div>
+
+<div class="demo-label">Sponsors — with background photo</div>
+<div class="ch-ph-main" style="background-image:url('https://placehold.co/1600x500/00214c/b9975b?text=Arena+Photo')">
+  <div class="ch-ph-ghost"><span>PARTNERS</span></div>
+  <div class="ch-ph-inner">
+    <nav class="ch-ph-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span><span class="current">Sponsors</span>
+    </nav>
+    <h1 class="ch-ph-title">Our<br><em>Partners</em></h1>
+    <p class="ch-ph-sub">Supporting Bobcat Hockey in Bozeman &amp; Beyond</p>
+  </div>
+</div>
+
+</body>
+</html>

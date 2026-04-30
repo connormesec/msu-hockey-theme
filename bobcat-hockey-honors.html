@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honored Jerseys — Bobcat Hockey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #00214c; --navy-dark: #00112a; --navy-mid: #002a5e; --navy-light: #003270;
+  --gold: #b9975b; --gold-bright: #d4b06e; --gold-dim: rgba(185,151,91,0.1);
+  --white: #ffffff; --text: #c8bfa8; --text-muted: #5a6e8a;
+}
+body { background: var(--navy-dark); color: var(--text); font-family: 'Barlow', sans-serif; }
+
+.sec-label { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; display: flex; align-items: center; gap: 14px; }
+.sec-label::before { content: ''; width: 28px; height: 1px; background: var(--gold); display: block; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ══════════════════════════════
+   HONORED JERSEYS SECTION
+══════════════════════════════ */
+.honors-section {
+  background: var(--navy-dark);
+  padding: 5rem 2rem;
+}
+.honors-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Grid of 4 honor cards */
+.honors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+@media (max-width: 900px) { .honors-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 500px) { .honors-grid { grid-template-columns: 1fr; } }
+
+.honor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Banner ── */
+.honor-banner {
+  position: relative;
+  background: var(--navy);
+  border: 1px solid rgba(185,151,91,0.15);
+  padding: 2rem 1.5rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+  cursor: default;
+}
+
+/* No texture on banner */
+
+/* Gold top accent */
+.honor-banner::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-bright) 50%, var(--gold) 70%, transparent);
+}
+
+.honor-banner-stripe {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  display: flex;
+  flex-direction: column;
+  height: 18px;
+}
+.honor-banner-stripe .s-white { flex: 1; background: #ffffff; }
+.honor-banner-stripe .s-gold  { flex: 1; background: var(--gold-bright); }
+.honor-banner-stripe .s-navy  { flex: 1; background: var(--navy); }
+
+.honor-arch-svg {
+  width: 100%;
+  max-width: 200px;
+  height: 60px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.honor-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(22px, 3.5vw, 32px);
+  letter-spacing: 0.08em;
+  color: var(--white);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.honor-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(72px, 11vw, 110px);
+  line-height: 0.88;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 20px rgba(185,151,91,0.2);
+}
+
+/* MSU paw logo placeholder */
+.honor-logo {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px var(--navy);
+}
+
+/* Years strip below the banner */
+.honor-years {
+  background: var(--white);
+  text-align: center;
+  padding: 9px 12px;
+  padding-top: 28px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: #000000;
+  border: 1px solid rgba(185,151,91,0.15);
+  border-top: none;
+}
+
+/* ── Bio area below banner ── */
+.honor-bio {
+  background: var(--navy-mid);
+  border: 1px solid rgba(185,151,91,0.08);
+  border-top: none;
+  padding: 1.6rem;
+  flex: 1;
+}
+.honor-bio-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+}
+.honor-bio-text {
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px; font-weight: 300;
+  line-height: 1.65; color: var(--text);
+}
+.honor-bio-stats {
+  display: flex;
+  gap: 0;
+  margin-top: 1.2rem;
+  border-top: 1px solid rgba(185,151,91,0.08);
+  padding-top: 1rem;
+}
+.honor-stat {
+  flex: 1;
+  text-align: center;
+  border-right: 1px solid rgba(185,151,91,0.08);
+}
+.honor-stat:last-child { border-right: none; }
+.honor-stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px; color: var(--white);
+  display: block; line-height: 1;
+}
+.honor-stat-lbl {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 8px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-muted); display: block; margin-top: 2px;
+}
+</style>
+</head>
+<body>
+
+<section class="honors-section">
+  <div class="honors-inner">
+    <div class="sec-label">Honored Jerseys</div>
+
+    <div class="honors-grid">
+
+      <!-- MESEC #12 -->
+      <div class="honor-card reveal">
+        <div class="honor-banner">
+          <div class="honor-banner-stripe"><div class="s-white"></div><div class="s-gold"></div><div class="s-navy"></div></div>
+          <svg class="honor-arch-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg"><defs><path id="arch-klem" d="M 10,58 A 200,200 0 0,0 190,58"/></defs><text font-family="Bebas Neue, sans-serif" font-size="26" fill="#ffffff" letter-spacing="4" text-anchor="middle"><textPath href="#arch-klem" startOffset="50%">KLEM</textPath></text></svg>
+          <div class="honor-number">12</div>
+          <div class="honor-logo">
+            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 1 L23 5 L23 14 C23 20 13 25 13 25 C13 25 3 20 3 14 L3 5 Z" fill="none" stroke="#b9975b" stroke-width="1.5"/>
+              <text x="13" y="17" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="8" fill="#b9975b" letter-spacing="0.5">MSU</text>
+            </svg>
+          </div>
+        </div>
+        <div class="honor-years">2013 – 2017</div>
+        <div class="honor-bio">
+          <div class="honor-bio-name">First Last · #12</div>
+          <p class="honor-bio-text">Bio placeholder — add player background, position, hometown, and notable achievements during their time with the Bobcats.</p>
+          <div class="honor-bio-stats">
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Goals</span></div>
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Assists</span></div>
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Points</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERIUS #23 -->
+      <div class="honor-card reveal">
+        <div class="honor-banner">
+          <div class="honor-banner-stripe"><div class="s-white"></div><div class="s-gold"></div><div class="s-navy"></div></div>
+          <svg class="honor-arch-svg" viewBox="0 0 200 56" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="arch-perius" d="M 10,52 A 90,90 0 0,1 190,52"/>
+            </defs>
+            <text font-family="Bebas Neue, sans-serif" font-size="20" fill="#ffffff" letter-spacing="4" text-anchor="middle">
+              <textPath href="#arch-perius" startOffset="50%">PERIUS</textPath>
+            </text>
+          </svg>
+          <div class="honor-number">23</div>
+          <div class="honor-logo">
+            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 1 L23 5 L23 14 C23 20 13 25 13 25 C13 25 3 20 3 14 L3 5 Z" fill="none" stroke="#b9975b" stroke-width="1.5"/>
+              <text x="13" y="17" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="8" fill="#b9975b" letter-spacing="0.5">MSU</text>
+            </svg>
+          </div>
+        </div>
+        <div class="honor-years">2017 – 2023</div>
+        <div class="honor-bio">
+          <div class="honor-bio-name">First Last · #23</div>
+          <p class="honor-bio-text">Bio placeholder — add player background, position, hometown, and notable achievements during their time with the Bobcats.</p>
+          <div class="honor-bio-stats">
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Goals</span></div>
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Assists</span></div>
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Points</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOHNSON #54 -->
+      <div class="honor-card reveal">
+        <div class="honor-banner">
+          <div class="honor-banner-stripe"><div class="s-white"></div><div class="s-gold"></div><div class="s-navy"></div></div>
+          <svg class="honor-arch-svg" viewBox="0 0 200 56" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="arch-johnson" d="M 10,52 A 90,90 0 0,1 190,52"/>
+            </defs>
+            <text font-family="Bebas Neue, sans-serif" font-size="18" fill="#ffffff" letter-spacing="4" text-anchor="middle">
+              <textPath href="#arch-johnson" startOffset="50%">JOHNSON</textPath>
+            </text>
+          </svg>
+          <div class="honor-number">54</div>
+          <div class="honor-logo">
+            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 1 L23 5 L23 14 C23 20 13 25 13 25 C13 25 3 20 3 14 L3 5 Z" fill="none" stroke="#b9975b" stroke-width="1.5"/>
+              <text x="13" y="17" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="8" fill="#b9975b" letter-spacing="0.5">MSU</text>
+            </svg>
+          </div>
+        </div>
+        <div class="honor-years">2022 – 2025</div>
+        <div class="honor-bio">
+          <div class="honor-bio-name">First Last · #54</div>
+          <p class="honor-bio-text">Bio placeholder — add player background, position, hometown, and notable achievements during their time with the Bobcats.</p>
+          <div class="honor-bio-stats">
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Goals</span></div>
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Assists</span></div>
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Points</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KLEM #11 -->
+      <div class="honor-card reveal">
+        <div class="honor-banner">
+          <div class="honor-banner-stripe"><div class="s-white"></div><div class="s-gold"></div><div class="s-navy"></div></div>
+          <svg class="honor-arch-svg" viewBox="0 0 200 56" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="arch-klem" d="M 10,52 A 90,90 0 0,1 190,52"/>
+            </defs>
+            <text font-family="Bebas Neue, sans-serif" font-size="24" fill="#ffffff" letter-spacing="4" text-anchor="middle">
+              <textPath href="#arch-klem" startOffset="50%">KLEM</textPath>
+            </text>
+          </svg>
+          <div class="honor-number">11</div>
+          <div class="honor-logo">
+            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 1 L23 5 L23 14 C23 20 13 25 13 25 C13 25 3 20 3 14 L3 5 Z" fill="none" stroke="#b9975b" stroke-width="1.5"/>
+              <text x="13" y="17" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="8" fill="#b9975b" letter-spacing="0.5">MSU</text>
+            </svg>
+          </div>
+        </div>
+        <div class="honor-years">2021 – 2026</div>
+        <div class="honor-bio">
+          <div class="honor-bio-name">First Last · #11</div>
+          <p class="honor-bio-text">Bio placeholder — add player background, position, hometown, and notable achievements during their time with the Bobcats.</p>
+          <div class="honor-bio-stats">
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Goals</span></div>
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Assists</span></div>
+            <div class="honor-stat"><span class="honor-stat-num">—</span><span class="honor-stat-lbl">Points</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>

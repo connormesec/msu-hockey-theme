@@ -1,0 +1,69 @@
+/* ==============================================
+   Quick Links Grid
+   ============================================== */
+.ch-quick-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.ch-quick-link {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 160px;
+  display: flex;
+  align-items: flex-end;
+  text-decoration: none;
+}
+
+.ch-quick-link img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: brightness(0.55);
+}
+
+.ch-quick-link:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.4);
+}
+
+.ch-quick-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.ch-quick-link-label {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 12px 14px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #fff;
+  border-left: 3px solid var(--secondary);
+  transition: border-color 0.15s;
+}
+
+.ch-quick-link:hover .ch-quick-link-label {
+  border-left-color: #fff;
+}
+
+.ch-quick-link-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--secondary);
+  letter-spacing: 0.12em;
+  margin-bottom: 2px;
+}
