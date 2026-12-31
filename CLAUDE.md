@@ -115,3 +115,11 @@ No automatic cache invalidation is wired up. Stale data persists until the TTL e
 
 - `docs/components.md` — shortcode usage reference (note: contains stale shortcode names like `[mn_hero]` instead of `[ch_hero]`)
 - `docs/puck-press-api.md` — Puck Press REST API reference (`/wp-json/puck-press/v1`)
+
+## Ownership and where this runs
+
+- **Owner:** Connor Mesec. This repo on GitHub is the single source of truth. Work from a clone of `connormesec/msu-hockey-theme`, not from a copy on one computer.
+- **System map:** SYSTEMS.md (kept privately, not in this public repo) says which repo or AWS service owns each part of the hockey sites. Check it before changing code that talks to another service.
+- **Live sites:** all client sites run on one Hostinger hosting account. See the Sites tab of the Website Clients sheet for the list.
+- **Approval rule:** never change a live website, publish a release, push a tag or merge to `main` without Connor's yes. Open a pull request instead.
+- **Secrets:** this repo is public. Never commit keys, passwords, tokens or `.env` files. API keys live in WordPress options on each site or in AWS, never in code.
